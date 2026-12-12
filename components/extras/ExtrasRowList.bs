@@ -123,7 +123,8 @@ sub onPeopleLoaded()
         row = m.top.content.createChild("ContentNode")
         row.Title = tr("Cast & Crew")
         for each person in people
-            if LCase(person.json.LookupCI("type")) = PersonType.ACTOR and isValid(person.json.LookupCI("Role")) and person.json.LookupCI("Role").ToStr().Trim() <> ""
+            castType = LCase(person.json.LookupCI("type"))
+            if (castType = PersonType.ACTOR or castType = PersonType.GUEST_STAR) and isValid(person.json.LookupCI("Role")) and person.json.LookupCI("Role").ToStr().Trim() <> ""
                 person.subTitle = `${tr("as")} ${person.json.LookupCI("Role")}`
             else
                 person.subTitle = person.json.LookupCI("Type")

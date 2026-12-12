@@ -49,7 +49,7 @@ sub showCast(people as object)
         end if
 
         personRole = person.LookupCI("role")
-        if isStringEqual(castRoleType, PersonType.ACTOR) and isValidAndNotEmpty(personRole)
+        if (isStringEqual(castRoleType, PersonType.ACTOR) or isStringEqual(castRoleType, PersonType.GUEST_STAR)) and isValidAndNotEmpty(personRole)
             personNode.subTitle = tr("as %1").Replace("%1", personRole)
         else
             personNode.subTitle = castRoleType
